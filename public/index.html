@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Lost &amp; Found</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Campus Lost &amp; Found</h1>
+    <p>Found something on campus? Report it here. Lost something? Check the list below.</p>
+  </header>
+
+  <section class="stats" aria-label="Statistics">
+    <div class="stat"><span id="stat-total" class="stat-value">-</span> Total items</div>
+    <div class="stat"><span id="stat-unclaimed" class="stat-value">-</span> Waiting for owner</div>
+    <div class="stat"><span id="stat-claimed" class="stat-value">-</span> Claimed</div>
+  </section>
+
+  <main class="layout">
+    <section class="panel">
+      <h2 id="form-title">Report a found item</h2>
+      <form id="item-form" novalidate>
+        <label>
+          Title
+          <input type="text" name="title" placeholder="e.g. Black umbrella with wooden handle">
+        </label>
+
+        <label>
+          Category
+          <select name="categoryId">
+            <option value="">Choose a category</option>
+          </select>
+        </label>
+
+        <label>
+          Found at
+          <input type="text" name="foundAt" placeholder="e.g. Library 2nd Floor">
+        </label>
+
+        <label>
+          Date found
+          <input type="date" name="dateFound">
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" name="claimed">
+          Already claimed by the owner
+        </label>
+
+        <button type="submit" id="submit-button">Add item</button>
+        <button type="button" id="cancel-edit" class="secondary" hidden>Cancel editing</button>
+        <div id="form-error" class="message error" role="alert" hidden></div>
+        <p id="form-success" class="message success" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-header">
+        <h2>Found items <span id="item-count" class="count"></span></h2>
+      </div>
+
+      <form id="controls" class="controls">
+        <label>
+          Search
+          <input type="search" id="search" placeholder="Title or place">
+        </label>
+        <label>
+          Category
+          <select id="category-filter">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <label>
+          Sort by
+          <select id="sort">
+            <option value="dateFound:desc">Newest first</option>
+            <option value="dateFound:asc">Oldest first</option>
+            <option value="title:asc">Title A-Z</option>
+            <option value="title:desc">Title Z-A</option>
+          </select>
+        </label>
+        <button type="submit">Search</button>
+      </form>
+
+      <p id="list-message" class="message success" role="status" hidden></p>
+      <p id="list-error" class="message error" role="alert" hidden></p>
+      <p id="loading" class="loading" hidden>Loading items...</p>
+      <div id="items" class="cards"></div>
+
+      <nav class="pagination" aria-label="Pagination">
+        <button type="button" id="prev-page" class="secondary">Previous</button>
+        <span id="page-info"></span>
+        <button type="button" id="next-page" class="secondary">Next</button>
+      </nav>
+    </section>
+
+    <section class="panel wide">
+      <h2>Found a book?</h2>
+      <p>Search Open Library to find the full title and author for your report.</p>
+      <form id="book-form" class="controls">
+        <label>
+          Words from the cover
+          <input type="search" id="book-query" placeholder="e.g. Clean Code">
+        </label>
+        <button type="submit" id="book-button">Find book</button>
+      </form>
+      <p id="book-error" class="message error" role="alert" hidden></p>
+      <ul id="book-results"></ul>
+    </section>
+  </main>
+
+  <dialog id="details-dialog">
+    <h2 id="details-title"></h2>
+    <dl id="details-list" class="details"></dl>
+    <form method="dialog">
+      <button type="submit">Close</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
